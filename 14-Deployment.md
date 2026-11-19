@@ -1,32 +1,17 @@
-# Production Deployment Architecture
+# Production Deployment Runbook
 
-HEMA is deployed globally across the Vercel Edge Network for optimal performance, low latency, and 99.99% availability.
-
----
-
-## 🌐 Production Environment
-
-- **Live URL**: [https://hema-blood.vercel.app](https://hema-blood.vercel.app)
-- **Hosting Provider**: Vercel
-- **Edge Routing**: Global Anycast CDN
+HEMA is deployed to Vercel with automated CI/CD previews on every pull request.
 
 ---
 
-## ⚙️ SPA Routing Configuration (`vercel.json`)
+## 🚀 Production Deployment Commands
 
-To ensure client-side routing with React Router DOM works across all subpaths without 404 errors, `vercel.json` configures path rewrites:
+```bash
+# Generate optimized production build
+npm run build
 
-```json
-{
-  "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
-  ]
-}
+# Preview build locally
+npm run preview
 ```
 
----
-
-## 🚀 Automatic Deployment Flow
-
-1. Every pull request generates an isolated **Vercel Preview Deployment** for visual review.
-2. Merges to the `main` branch automatically trigger **Production Deployment**.
+- **Production Domain**: [https://hema-blood.vercel.app](https://hema-blood.vercel.app)
